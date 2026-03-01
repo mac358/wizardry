@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深淵の迷宮 - Abyss Labyrinth</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas" width="640" height="480"></canvas>
+        <div id="touch-controls">
+            <div id="touch-dpad">
+                <button class="touch-btn" data-key="ArrowUp">▲</button>
+                <div class="touch-row">
+                    <button class="touch-btn" data-key="ArrowLeft">◀</button>
+                    <button class="touch-btn" data-key="ArrowDown">▼</button>
+                    <button class="touch-btn" data-key="ArrowRight">▶</button>
+                </div>
+            </div>
+            <div id="touch-buttons">
+                <button class="touch-btn action-btn" data-key="KeyZ">決定</button>
+                <button class="touch-btn action-btn" data-key="KeyX">戻る</button>
+            </div>
+        </div>
+        <div id="volume-control">
+            <div class="volume-row">
+                <label for="volume-master">主音量:</label>
+                <input type="range" id="volume-master" min="0" max="100" value="50">
+            </div>
+            <div class="volume-row">
+                <label for="volume-bgm">BGM:</label>
+                <input type="range" id="volume-bgm" min="0" max="100" value="70">
+            </div>
+            <div class="volume-row">
+                <label for="volume-se">SE:</label>
+                <input type="range" id="volume-se" min="0" max="100" value="80">
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript modules -->
+    <script src="js/constants.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/party.js"></script>
+    <script src="js/dungeon.js"></script>
+    <script src="js/battle.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

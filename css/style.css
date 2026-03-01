@@ -1,0 +1,159 @@
+/* 深淵の迷宮 - スタイルシート */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'MS Gothic', 'Hiragino Kaku Gothic ProN', monospace;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#game-canvas {
+    border: 4px solid #444;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background-color: #000;
+}
+
+/* タッチコントロール（スマホ用） */
+#touch-controls {
+    display: none;
+    width: 100%;
+    max-width: 640px;
+    padding: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+#touch-dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.touch-row {
+    display: flex;
+    gap: 5px;
+}
+
+.touch-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    background-color: #333;
+    color: #fff;
+    border: 2px solid #666;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.touch-btn:active {
+    background-color: #555;
+    border-color: #888;
+}
+
+.action-btn {
+    width: 70px;
+    font-size: 14px;
+}
+
+#touch-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* 音量コントロール */
+#volume-control {
+    margin-top: 10px;
+    color: #888;
+    font-size: 11px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.volume-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.volume-row label {
+    width: 45px;
+    text-align: right;
+}
+
+.volume-row input[type="range"] {
+    width: 70px;
+    cursor: pointer;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 680px) {
+    #game-canvas {
+        width: 100vw;
+        height: auto;
+        max-width: 640px;
+        border-width: 2px;
+    }
+
+    #touch-controls {
+        display: flex;
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    #game-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    #touch-controls {
+        display: flex;
+        width: auto;
+        margin-top: 0;
+        margin-left: 10px;
+        flex-direction: column;
+    }
+}
+
+/* フルスクリーンボタン（オプション） */
+#fullscreen-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #888;
+    border: 1px solid #444;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#fullscreen-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+}
